@@ -26,8 +26,7 @@ CREATE TABLE `tb_admin` (
   UNIQUE KEY `username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Akun default -> username: admin | password: admin123
--- (Segera ganti password ini setelah instalasi selesai)
+-- Inisialisasi akun Administrator
 INSERT INTO `tb_admin` (`username`, `password`, `nama`) VALUES
 ('admin', '$2b$12$Up4sBtEmTrHkNty3u6.LZ.jVMFOeqOdjh/c3RKZ7p021ej2N0LA/2', 'Administrator JeWePe');
 

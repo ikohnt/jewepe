@@ -22,11 +22,6 @@
                     Login
                 </button>
             <?= form_close() ?>
-
-            <p class="text-[11px] text-slate-400 text-center mt-6">
-                Akun bawaan: <span class="font-semibold">admin</span> / <span class="font-semibold">admin123</span>
-                &mdash; ganti setelah instalasi.
-            </p>
         </div>
     </div>
 </section>

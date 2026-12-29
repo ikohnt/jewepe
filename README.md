@@ -16,7 +16,7 @@ Aplikasi web sistem informasi dan pemesanan paket pernikahan berbasis **CodeIgni
 - [Struktur Direktori](#-struktur-direktori)
 - [Persyaratan Sistem](#-persyaratan-sistem)
 - [Panduan Instalasi & Penggunaan](#-panduan-instalasi--penggunaan)
-- [Akun Default Administrator](#-akun-default-administrator)
+- [Autentikasi Administrator](#-autentikasi-administrator)
 - [Panduan Push ke GitHub](#-panduan-push-ke-github)
 - [Catatan Keamanan](#-catatan-keamanan)
 
@@ -45,8 +45,9 @@ Aplikasi web sistem informasi dan pemesanan paket pernikahan berbasis **CodeIgni
 * **Laporan Pemesanan & Cetak**:
   * Filter riwayat pesanan berdasarkan rentang tanggal acara / periode pemesanan.
   * Fitur cetak laporan (Print Preview siap cetak untuk arsip fisik atau PDF).
-* **Manajemen Profil Website**:
-  * Pengaturan nama WO, nomor kontak, alamat email, alamat fisik kantor, serta jam kerja.
+* **Manajemen Profil & Keamanan Akun**:
+  * Pengaturan identitas WO (nama website, kontak telepon, email, alamat kantor, jam operasional).
+  * Fitur ubah kata sandi (*Change Password*) administrator dengan verifikasi password lama dan enkripsi Bcrypt.
 
 ---
 
@@ -165,15 +166,11 @@ Pastikan folder `uploads/katalog/` memiliki izin tulis (*writable*):
 
 ---
 
-## 🔑 Akun Default Administrator
+## 🔑 Autentikasi Administrator
 
-| Parameter | Kredensial |
-|---|---|
-| **URL Login** | `http://localhost/jewepe/login` |
-| **Username** | `admin` |
-| **Password** | `admin123` |
-
-> *Catatan: Untuk keamanan, segera ganti password default setelah berhasil masuk atau saat deploy ke server produksi.*
+* **URL Login**: `http://localhost/jewepe/login`
+* **Keamanan Akun**: Autentikasi administrator menggunakan verifikasi password terenkripsi Bcrypt (`password_verify`).
+* **Inisialisasi Akun**: Dibuat melalui skrip impor database (`database/db_jewepe.sql`). Demi mematuhi standar keamanan (*OWASP Security Best Practices*), kredensial akun administrator tidak dipublikasikan secara terbuka pada repositori ini. Pastikan untuk selalu menggunakan kata sandi yang kuat dan unik saat deploy ke lingkungan produksi.
 
 ---
 

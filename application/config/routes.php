@@ -41,3 +41,4 @@ $route['admin/laporan']                = 'admin/laporan';
 $route['admin/laporan/cetak']          = 'admin/laporan/cetak';
 $route['admin/profil']                 = 'admin/profil';
 $route['admin/profil/update']          = 'admin/profil/update';
+$route['admin/profil/password']        = 'admin/profil/update_password';
