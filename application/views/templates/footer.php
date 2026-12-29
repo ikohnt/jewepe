@@ -31,7 +31,7 @@ $footer_profil = $CI->Profil_model->get_profil();
             </div>
         </div>
         <div class="border-t border-slate-800 mt-12 pt-6 text-center text-xs text-slate-500">
-            &copy; <?= date('Y') ?> Wedding Organizer JeWePe &mdash; Dibangun dengan CodeIgniter 3 untuk Studi Kasus Pembekalan.
+            &copy; <?= date('Y') ?> <?= $footer_profil ? html_escape($footer_profil->nama_website) : 'Wedding Organizer JeWePe' ?>. All rights reserved.
         </div>
     </div>
 </footer>
