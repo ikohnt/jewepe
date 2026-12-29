@@ -36,22 +36,67 @@
             </div>
         <?php else: ?>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <?php foreach ($katalog as $row): ?>
-            <div class="group bg-white rounded-[2rem] border border-stone-200 shadow-sm hover:shadow-2xl hover:shadow-gold-900/5 hover:-translate-y-2 overflow-hidden flex flex-col transition-all duration-500 ease-out">
-                <div class="relative h-60 w-full overflow-hidden bg-stone-100">
+            <?php foreach ($katalog as $row):
+                $lines = preg_split('/\r\n|\r|\n/', trim((string) $row->deskripsi));
+                $summary_lines = array();
+                $features = array();
+                foreach ($lines as $line) {
+                    $trimmed = trim($line);
+                    if ($trimmed === '') continue;
+                    if (preg_match('/^(?:•|-|\*)\s*(.+)$/u', $trimmed, $m)) {
+                        $features[] = $m[1];
+                    } else {
+                        $summary_lines[] = $trimmed;
+                    }
+                }
+                $summary_text = !empty($summary_lines) ? implode(' ', $summary_lines) : trim((string) $row->deskripsi);
+                $badge_label = null;
+                if (preg_match('/(\d+\s*(?:[–-]\s*\d+)?\s*(?:Tamu|Porsi))/iu', (string) $row->deskripsi, $cap)) {
+                    $badge_label = $cap[1];
+                }
+            ?>
+            <div class="group bg-white rounded-[2rem] border border-stone-200/90 shadow-sm hover:shadow-2xl hover:shadow-gold-900/10 hover:-translate-y-2 overflow-hidden flex flex-col transition-all duration-500 ease-out">
+                <div class="relative h-64 w-full overflow-hidden bg-stone-100">
                     <img src="<?= base_url('uploads/katalog/' . $row->gambar) ?>" alt="<?= html_escape($row->nama_paket) ?>" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                </div>
-                <div class="p-8 flex-1 flex flex-col relative bg-white">
-                    <div class="absolute -top-6 right-6 bg-white px-4 py-1.5 rounded-full shadow-lg text-gold-600 font-bold text-sm border border-stone-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/10 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500"></div>
+                    <?php if ($badge_label): ?>
+                    <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-slate-800 shadow-sm border border-white/60">
+                        <i class="fa-solid fa-users text-gold-600 text-[10px]"></i>
+                        <?= html_escape($badge_label) ?>
+                    </span>
+                    <?php endif; ?>
+                    <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full shadow-lg text-gold-700 font-bold text-sm border border-gold-100 tabular-nums">
                         Rp <?= number_format($row->harga, 0, ',', '.') ?>
                     </div>
-                    <h3 class="font-serif font-bold text-xl text-slate-900 group-hover:text-gold-600 transition-colors mt-2"><?= html_escape($row->nama_paket) ?></h3>
-                    <p class="text-sm text-slate-500 mt-4 flex-1 leading-relaxed line-clamp-3">
-                        <?= character_limiter(html_escape($row->deskripsi), 120) ?>
+                </div>
+                <div class="p-7 flex-1 flex flex-col bg-white">
+                    <h3 class="font-serif font-bold text-xl text-slate-900 group-hover:text-gold-600 transition-colors leading-snug">
+                        <?= html_escape($row->nama_paket) ?>
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                        <?= character_limiter(html_escape($summary_text), 115) ?>
                     </p>
-                    <div class="mt-8 flex gap-3">
-                        <a href="<?= site_url('katalog/' . $row->id) ?>" class="flex-1 text-center px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-bold text-slate-600 hover:bg-white hover:border-gold-400 hover:text-gold-600 hover:shadow-md transition-all duration-300 active:scale-95">
+
+                    <?php if (!empty($features)): ?>
+                    <ul class="mt-5 space-y-2 border-t border-stone-100 pt-4">
+                        <?php foreach (array_slice($features, 0, 3) as $feat): ?>
+                        <li class="flex items-start gap-2.5 text-xs text-slate-600">
+                            <span class="mt-0.5 w-4 h-4 rounded-full bg-gold-50 text-gold-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-check text-[9px]"></i>
+                            </span>
+                            <span class="leading-snug"><?= html_escape($feat) ?></span>
+                        </li>
+                        <?php endforeach; ?>
+                        <?php if (count($features) > 3): ?>
+                        <li class="text-[11px] font-semibold text-gold-600 pl-6 pt-0.5">
+                            + <?= count($features) - 3 ?> fasilitas lainnya
+                        </li>
+                        <?php endif; ?>
+                    </ul>
+                    <?php endif; ?>
+
+                    <div class="mt-auto pt-6 flex gap-3">
+                        <a href="<?= site_url('katalog/' . $row->id) ?>" class="flex-1 text-center px-4 py-3 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-bold text-slate-700 hover:bg-white hover:border-gold-400 hover:text-gold-600 hover:shadow-md transition-all duration-300 active:scale-95">
                             Detail Paket
                         </a>
                         <a href="<?= site_url('pesan/' . $row->id) ?>" class="flex-1 text-center px-4 py-3 rounded-2xl bg-slate-900 hover:bg-gold-600 text-white text-xs font-bold shadow-md hover:shadow-lg hover:shadow-gold-500/30 transition-all duration-300 active:scale-95">

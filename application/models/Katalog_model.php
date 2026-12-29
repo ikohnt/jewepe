@@ -7,11 +7,12 @@ class Katalog_model extends CI_Model {
 
 	private $select_str = "catalogue_id as id, package_name as nama_paket, price as harga, image as gambar, description as deskripsi, IF(status_publish='Y', 'publish', 'draft') as status, created_at";
 
-	// Dipakai di Halaman Landing / Beranda: hanya tampilkan yang status = publish
+	// Dipakai di Halaman Landing / Beranda: hanya tampilkan yang status = publish (urut harga terendah ke tertinggi)
 	public function get_publish()
 	{
 		return $this->db->select($this->select_str)
-						 ->order_by('catalogue_id', 'DESC')
+						 ->order_by('price', 'ASC')
+						 ->order_by('catalogue_id', 'ASC')
 						 ->get_where($this->table, array('status_publish' => 'Y'))
 						 ->result();
 	}
