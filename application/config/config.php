@@ -10,7 +10,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
  | $config['base_url'] = 'http://localhost/jewepe/';
 */
 if (ENVIRONMENT === 'production') {
-	$config['base_url'] = 'https://jewepe.site.je/';
+	$is_https = ( ! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+		|| (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+		|| (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443);
+	$scheme = $is_https ? 'https' : 'http';
+	$host   = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'jewepe.site.je';
+	$config['base_url'] = $scheme . '://' . $host . '/';
 } else {
 	$config['base_url'] = 'http://localhost/jewepe/';
 }

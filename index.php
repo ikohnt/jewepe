@@ -53,7 +53,16 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+	if (isset($_SERVER['CI_ENV']))
+	{
+		define('ENVIRONMENT', $_SERVER['CI_ENV']);
+	}
+	else
+	{
+		$http_host = isset($_SERVER['HTTP_HOST']) ? strtolower($_SERVER['HTTP_HOST']) : '';
+		$is_local  = ($http_host === '' || strpos($http_host, 'localhost') !== FALSE || strpos($http_host, '127.0.0.1') !== FALSE);
+		define('ENVIRONMENT', $is_local ? 'development' : 'production');
+	}
 
 /*
  *---------------------------------------------------------------
